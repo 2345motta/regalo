@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lettera per te ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: pink;
+      overflow: hidden;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .envelope {
+      position: relative;
+      width: 650px;
+      height: 500px;
+      background: #f44336;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: 8px;
+      transition: transform 1s ease;
+      z-index: 1;
+    }
+
+    /* Flap della busta */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #d32f2f;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 1s ease;
+      z-index: 3;
+    }
+
+    .flap.open {
+      transform: rotateX(180deg);
+    }
+
+    .letter {
+      position: absolute;
+      top: 100%;
+      left: 20px;
+      right: 20px;
+      background: #ffe4ec; /* rosa chiaro */
+      padding: 30px;
+      border-radius: 8px;
+      min-height: 500px;
+      z-index: 2;
+      overflow-y: auto;
+      max-height: 500px;
+      font-size: 22px;
+      transition: top 2s ease 1s;
+    }
+
+    .letter.open {
+      top: 35px;
+    }
+
+    .letter img {
+      max-width: 220px;
+      border-radius: 10px;
+      margin: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      background: white;
+      padding: 4px;
+    }
+
+    .img-left {
+      float: left;
+      margin-right: 20px;
+    }
+
+    .img-right {
+      float: right;
+      margin-left: 20px;
+    }
+
+    .skier {
+      color: #00bfff;
+      font-style: italic;
+      vertical-align: super;
+    }
+
+    .special-red {
+      color: red;
+      vertical-align: super;
+    }
+
+    .freaky {
+      color: hotpink;
+      vertical-align: super;
+      font-style: normal;
+      font-family: cursive;
+    }
+
+    button {
+      display: block;
+      margin: 30px auto 0;
+      padding: 10px 20px;
+      border: none;
+      background: red;
+      color: white;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: darkred;
+    }
+
+    /* Cuori */
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-600px) scale(1.5); opacity: 0; }
+    }
+
+    /* Sciatori */
+    .skier-emoji {
+      position: absolute;
+      font-size: 26px;
+      animation: slideDown 6s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 1; }
+      to { transform: translateY(600px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope" id="envelope">
+    <div class="flap" id="flap"></div>
+    <div class="letter" id="letter">
+      <p>
+        2 mesi, 2 mesi che siamo assieme non mi sembra ancora vero. È stato cosi tutto inaspettato tra noi due e penso che sia proprio questo il bello. Io non sono cosi bravo come te a disegnare e scrivere quindi ho provato con questa lettera che ho programmato io (non faccio l’artistico 😝).
+      </p>
+
+      <p>
+        Anche perché pensandoci la nostra storia è cominciata online grazie all’algoritmo di tiktok. 
+        Dal primo momento che ti avevo visto ero perso nei tuoi occhi e nella forma del tuo naso,
+        ci potrei <span class="skier">sciare</span> sopra.
+        <img src="https://i.postimg.cc/tRKJnM4R/c7860e8c-0ac1-4680-b128-074fc5277d5b.jpg" alt="Foto 1" class="img-right">
+      </p>
+
+      <p>
+        Non sai da quanto io pregavo per una relazione del genere e soprattutto con te, pensare hai giorni in cui ero completamente imbambolato dalla tua bellezza stolkerandoti le storie in evidenza con la paura costante delle storie trappola. 
+        Ero fissato che tu fossi una snob o vip come le altre ragazze ma menomale che non lo sei.
+        <img src="https://i.postimg.cc/g2D25cqr/IMG-1453.png" alt="Foto 2" class="img-left">
+      </p>
+
+      <p>
+        Sei unica, sia nella tua perfetta personalità che bellezza. Non mi stancherò mai e poi mai a dirti che sei bellissima anche se mi dici che sono esagerato ma non capisci la tua bellezza. Appena te ne vai mi manchi già e pensare che tra poco non ci potremmo vedere più con questa frequenza mi fa scendere una lacrima ma anche due o tre.
+        Io ti <span class="special-red">amo❤</span> con tutto me stesso e ci sto lavorando a questi attacchi di gelosia tranquilla.
+        <img src="https://i.postimg.cc/QdsM0K7R/IMG-7358.jpg" alt="Foto 3" class="img-right">
+      </p>
+
+      <p>
+        Scusa se ti racconto tutti i miei problemi e ti faccio sentire male quando ho quei attacchi di “gelosia” scusa tanto. 
+        Ma cambiando argomento sono davvero felice che siamo noi stessi quando siamo insieme e quando ci scriviamo ma in generale da quando siamo assieme non abbiamo finito nulla e siamo noi stessi anche se partono quei momenti <span class="freaky">𝓯𝓻𝓮𝓪𝓴𝔂😝</span> ma sono originali almeno nulla di finto.
+        <img src="https://i.postimg.cc/wTDvXQ1X/IMG-7391.jpg" alt="Foto 4" class="img-left">
+      </p>
+
+      <p>
+        Ti amo tanto tanto tanto tanto tanto tanto tanto tanto tanto tanto tanto tanto tanto tanto tanto tanto amore mio sei la mia vita e non smetterò mai dí dirtelo, per me è un piacere aiutarti e non mi serve un ringraziamento perché per me il ringraziamento è il tuo comportamento e non pensare mai e poi mai che meriterei di meglio perché il meglio già ce l’ho.
+      </p>
+
+      <button id="close">Chiudi 💌</button>
+    </div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const flap = document.getElementById('flap');
+    const letter = document.getElementById('letter');
+    let opened = false;
+
+    envelope.addEventListener('click', () => {
+      if (!opened) {
+        flap.classList.add('open');
+        letter.classList.add('open');
+        opened = true;
+
+        // Genera cuori e sciatori
+        for (let i = 0; i < 20; i++) {
+          setTimeout(createHeart, i * 300);
+          setTimeout(createSkier, i * 800);
+        }
+      }
+    });
+
+    document.getElementById('close').addEventListener('click', (e) => {
+      e.stopPropagation();
+      flap.classList.remove('open');
+      letter.classList.remove('open');
+      opened = false;
+    });
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "❤️";
+      heart.style.left = Math.random() * 600 + "px";
+      heart.style.bottom = "0px";
+      envelope.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    function createSkier() {
+      const skier = document.createElement("div");
+      skier.classList.add("skier-emoji");
+      skier.textContent = "⛷️";
+      skier.style.left = Math.random() * 600 + "px";
+      skier.style.top = "0px";
+      envelope.appendChild(skier);
+
+      setTimeout(() => skier.remove(), 6000);
+    }
+  </script>
+</body>
+</html>
